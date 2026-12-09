@@ -1,0 +1,84 @@
+-- sqlnb v1 {"connection":"MySQL · localhost"}
+-- %% sql
+SHOW DATABASES
+
+-- %% sql
+CREATE DATABASE employee_management_joins;
+USE employee_management_joins;
+
+-- %% sql
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY AUTO_INCREMENT,
+    department_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    department_id INT,
+    salary DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+);
+
+-- %% sql
+
+INSERT INTO departments (department_name) VALUES
+('HR'),
+('IT'),
+('Finance'),
+('Marketing');
+
+
+INSERT INTO employees (name, department_id, salary) VALUES
+('Tandrima Nandy', 1, 50000.00),
+('Druv Kolley', 2, 60000.00),
+('Amit Das', 3, 55000.00),
+('Sudipa Roy', 2, 62000.00),
+('Tuna Satra', 1, 48000.00),
+('Raj Das', NULL, 58000.00);
+
+-- %% sql
+--inner JOIN
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+INNER JOIN departments d ON e.department_id = d.department_id;
+
+-- %% sql
+-- LEFT JOIN
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.department_id;
+
+-- %% sql
+-- RIGHT JOIN
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.department_id;
+
+-- %% sql
+-- CROSS JOIN
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+CROSS JOIN departments d;
+
+-- %% sql
+-- Full join with UNION
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+LEFT JOIN departments d ON e.department_id = d.department_id
+UNION
+SELECT e.id, e.name, e.salary, d.department_name
+FROM employees e
+RIGHT JOIN departments d ON e.department_id = d.department_id;
+
+-- %% sql
+SELECT * FROM departments;
+
+-- %% sql
+SELECT * FROM employees;
+
+-- %% sql
+SELECT * FROM departments;
+SELECT * FROM employees;
+
+-- %% sql
