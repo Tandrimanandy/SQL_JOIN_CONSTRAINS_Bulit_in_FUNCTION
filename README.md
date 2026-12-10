@@ -226,37 +226,7 @@ This section explains each function used in the project, what it does, and why i
 
 ---
 
-## Screenshots
 
-The following outputs were produced by running the notebooks in MySQL.
-
-**Constraint tests (`SQL_Constrains.sqlnb`)**
-
-![Constraint violation errors](docs/screenshots/constraint-errors.png)
-
-**INNER JOIN output (`Join.sqlnb`)**
-
-![INNER JOIN output](docs/screenshots/inner-join.png)
-
-**LEFT JOIN output (`Join.sqlnb`)**
-
-![LEFT JOIN output](docs/screenshots/left-join.png)
-
-**RIGHT JOIN output (`Join.sqlnb`)**
-
-![RIGHT JOIN output](docs/screenshots/right-join.png)
-
-**Simulated FULL JOIN output (`Join.sqlnb`)**
-
-![Simulated FULL JOIN output](docs/screenshots/full-join.png)
-
-**String and numeric functions (`Built_in_functions.sqlnb`)**
-
-![String and numeric function output](docs/screenshots/string-numeric-functions.png)
-
-**Date and aggregate functions (`Built_in_functions.sqlnb`)**
-
-![Date and aggregate function output](docs/screenshots/date-aggregate-functions.png)
 
 ---
 
