@@ -1,0 +1,73 @@
+-- sqlnb v1 {"connection":"MySQL · localhost (3)"}
+-- %% sql
+CREATE DATABASE employee_management_advanced;
+USE employee_management_advanced;
+
+-- %% sql
+SHOW DATABASES
+
+-- %% sql
+USE employee_management_advanced;
+
+-- %% sql
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY AUTO_INCREMENT COMMENT 'Unique department ID',
+    department_name VARCHAR(50) NOT NULL UNIQUE COMMENT 'Name of the department'
+) COMMENT='Stores department details';
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT COMMENT 'Unique employee ID',
+    name VARCHAR(50) NOT NULL COMMENT 'Employee name',
+    department_id INT NOT NULL COMMENT 'Department ID',
+    salary DECIMAL(10, 2) NOT NULL COMMENT 'Employee salary' CHECK (salary > 0),
+    join_date DATE NOT NULL DEFAULT (CURRENT_DATE) COMMENT 'Employee join date',
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+) COMMENT='Stores employee details';
+
+-- %% sql
+INSERT INTO departments (department_name) VALUES
+('HR'),
+('IT'),
+('Finance');
+
+INSERT INTO employees (name, department_id, salary, join_date) VALUES
+('Tandrima nandy', 1, 50000.00, '2024-01-15'),
+('Druv Kolley', 2, 60000.00, '2024-03-22'),
+('Amit Kundu', 3, 55000.00, '2024-07-30'),
+('Sudip Roy', 2, 62000.00, '2025-02-10'),
+('Prity Talukdar', 1, 48000.00, '2025-05-05');
+
+-- %% sql
+INSERT INTO departments (department_name) VALUES ('HR');
+
+-- %% sql
+INSERT INTO employees (name, department_id, salary, join_date)
+VALUES ('Eva Green', 3, -1000.00, '2025-01-10');
+
+-- %% sql
+ALTER TABLE employees ADD COLUMN email VARCHAR(100);
+
+ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);
+
+ALTER TABLE employees MODIFY department_id INT DEFAULT 1;
+
+-- %% sql
+INSERT INTO employees (name, department_id, salary, join_date, email)
+VALUES ('Raj Das', 3, 58000.00, '2025-01-10', 'Raj.green@example.com');
+
+-- %% sql
+INSERT INTO employees (name, salary, join_date, email)
+VALUES ('Uttran Kolley', 52000.00, '2025-02-15', 'uttran.kolley@example.com');
+
+-- %% sql
+ALTER TABLE employees DROP CONSTRAINT unique_email;
+
+ALTER TABLE employees MODIFY salary DECIMAL(10, 2) NOT NULL;
+
+-- %% sql
+SELECT * FROM departments;
+
+-- %% sql
+SELECT * FROM employees;
+
+-- %% sql
