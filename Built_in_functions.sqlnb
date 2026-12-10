@@ -1,0 +1,77 @@
+-- sqlnb v1 {"connection":"MySQL · localhost (3)"}
+-- %% sql
+SHOW DATABASES
+
+-- %% sql
+USE employee_management_advanced;
+
+-- %% sql
+INSERT INTO employees (name, department_id, salary, join_date, email) VALUES
+('Sudip Das', 2, 72000.00, '2024-08-01', 'sudip.das@example.com'),
+('Moumita Nandy', 3, 59000.00, '2024-09-15', 'moumita.nandy@example.com'),
+('Swapna Dey', 1, 54000.00, '2024-10-10', 'swapna.dey@example.com'),
+('Anjan Karar', 2, 68000.00, '2024-11-20', 'anjan.karar@example.com'),
+('Sumonta Kolley', 1, 55000.00, '2024-12-05', 'sumonta.kolley@example.com');
+
+-- %% sql
+SELECT UPPER(name) AS uppercase_name FROM employees;
+
+-- %% sql
+SELECT LEFT(name, 3) AS name_prefix FROM employees;
+
+-- %% sql
+SELECT SUBSTRING(email, LOCATE('@', email) + 1) AS email_domain FROM employees;
+
+-- %% sql
+SELECT ROUND(salary, -3) AS rounded_salary FROM employees;
+
+-- %% sql
+SELECT SQRT(salary) AS salary_sqrt FROM employees;
+
+-- %% sql
+SELECT ABS(salary - 60000) AS salary_diff FROM employees;
+
+-- %% sql
+SELECT YEAR(join_date) AS join_year, MONTH(join_date) AS join_month FROM employees;
+
+-- %% sql
+SELECT DATEDIFF(CURRENT_DATE, join_date) AS days_since_joining FROM employees;
+
+-- %% sql
+SELECT DATE_FORMAT(join_date, '%d-%b-%Y') AS formatted_join_date FROM employees;
+
+-- %% sql
+SELECT SUM(salary) AS total_salary_expenditure FROM employees;
+
+-- %% sql
+SELECT AVG(salary) AS avg_salary_it FROM employees WHERE department_id = 2;
+
+-- %% sql
+SELECT MAX(salary) AS max_salary_hr, MIN(salary) AS min_salary_hr
+FROM employees
+WHERE department_id = 1;
+
+-- %% sql
+SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id;
+
+-- %% sql
+SELECT AVG(salary) AS avg_salary_last_6_months
+FROM employees
+WHERE join_date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH);
+
+-- %% sql
+SELECT SUM(salary) AS total_salary_T_names
+FROM employees
+WHERE name LIKE 'T%';
+
+-- %% sql
+SELECT * FROM employees;
+
+-- %% sql
+SELECT department_id, GROUP_CONCAT(name) AS employee_list
+FROM employees
+GROUP BY department_id;
+
+-- %% sql
